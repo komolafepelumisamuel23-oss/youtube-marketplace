@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Channel Marketplace</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet"/>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+    .channel-card {
+      margin-bottom: 20px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 15px;
+    }
+    .header {
+      background: #222;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <h1>YouTube Channel Marketplace</h1>
+  <p>Browse YouTube channels for sale</p>
+</header>
+
+<!-- CHANNEL LIST -->
+<div class="container mt-4">
+  <div id="channelList" class="row"></div>
+</div>
+
+<!-- Bootstrap & jQuery JS -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+<script>
+// Sample channel data (replace with real database later)
+const channels = [
+  {
+    name: "Gaming Tips HQ",
+    subs: 52000,
+    income: 1200,
+    price: 2300
+  },
+  {
+    name: "StudyMotivation",
+    subs: 36000,
+    income: 900,
+    price: 1500
+  },  
+  {
+    name: "Tech Explained",
+    subs: 88000,
+    income: 2100,
+    price: 4900
+  }
+];
+
+// Add cards dynamically
+$(document).ready(function() {
+  let container = $("#channelList");
+  channels.forEach(c => {
+    let card = `
+      <div class="col-md-4">
+        <div class="channel-card">
+          <h5>${c.name}</h5>
+          <p><b>Subscribers:</b> ${c.subs.toLocaleString()}</p>
+          <p><b>Monthly Income:</b> $${c.income}</p>
+          <p><b>Price:</b> $${c.price}</p>
+          <button class="btn btn-primary">Buy Now</button>
+        </div>
+      </div>
+    `;
+    container.append(card);
+  });
+});
+</script>
+
+</body>
+</html>
